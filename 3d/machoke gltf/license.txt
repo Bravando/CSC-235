@@ -1,0 +1,11 @@
+Model Information:
+* title:	Machoke
+* source:	https://sketchfab.com/3d-models/machoke-cbc862143600485c9d34b5e247d22aaa
+* author:	julian (https://sketchfab.com/julianmigueldescolado2008)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Machoke" (https://sketchfab.com/3d-models/machoke-cbc862143600485c9d34b5e247d22aaa) by julian (https://sketchfab.com/julianmigueldescolado2008) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
