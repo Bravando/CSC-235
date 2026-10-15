@@ -1,0 +1,6 @@
+Name,Unit,Expression,Value,Comments,Favorite
+boxHeight,in,4 in,4.00,,true
+boxLength,in,8 in,8.00,,true
+boxWidth,in,6 in,6.00,,true
+fillet,in,0.25 in,0.25,,true
+offset,in,0.5 in,0.50,,true
