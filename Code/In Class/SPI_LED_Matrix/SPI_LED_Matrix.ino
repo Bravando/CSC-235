@@ -5,7 +5,12 @@
  * Code was edited by Chris Whitmire
  */
 
+template<typename T, size_t N>
+int size(T (&t)[N]);
+
 #include <SPI.h>
+
+#include "Timer.h"
 
 int cs = 3; // can be any digital pin
 
@@ -17,28 +22,6 @@ int shutDown = 12;
 int displayTest = 16;
 
 const int rows = 8;
-
-uint8_t smile1[rows] = {
-   B01100110
-  ,B00000000
-  ,B00100100
-  ,B00100100
-  ,B00000000
-  ,B01000010
-  ,B00111100
-  ,B00000000
-};
-
-uint8_t smile2[rows] = {
-   B00000000
-  ,B01100110
-  ,B00100100
-  ,B00100100
-  ,B00000000
-  ,B01000010
-  ,B00111100
-  ,B00000000
-};
 
 void setup() {
   // put your setup code here, to run once:
@@ -59,30 +42,11 @@ void setup() {
   sendData(shutDown, 0x01); // turn on chip
 
   clear();
-
-  // sendData(1, B00100100);
-  // sendData(2, B00100100);
-  // sendData(3, B00100100);
-  // sendData(4, B00000000);
-  // sendData(5, B00000000);
-  // sendData(6, B10000001);
-  // sendData(7, B01111110);
-  // sendData(8, B00000000);
 }
 
 void loop() {
   
-  for(int i = 1; i <= rows; i++) {
-    sendData(i, smile1[i-1]);
-  }
-
-  delay(500);
-
-  for(int i = 1; i <= rows; i++) {
-    sendData(i, smile2[i-1]);
-  }
-
-  delay(500);
+  smileyAnimation();
 
 }
 
@@ -105,4 +69,47 @@ void clear() {
   for (int i = 1; i<9; i++){
     sendData(i, B00000000);
   }
+}
+
+template<typename T, size_t N>
+int size(T (&t)[N]) {
+  return N;
+}
+
+void smileyAnimation() {
+  static Timer frameRate(500);
+  static int currentFrame = 0;
+
+  uint8_t frames[2][rows] = {
+    {
+       B01100110
+      ,B00000000
+      ,B00100100
+      ,B00100100
+      ,B00000000
+      ,B01000010
+      ,B00111100
+      ,B00000000
+    },
+    {
+       B00000000
+      ,B01100110
+      ,B00100100
+      ,B00100100
+      ,B00000000
+      ,B01000010
+      ,B00111100
+      ,B00000000
+    }
+  };
+
+  if(frameRate.timesUp()) {
+    currentFrame++;
+    currentFrame %= size(frames);
+  }
+
+  for(int i = 1; i <= rows; i++) {
+    sendData(i, frames[currentFrame][i-1]);
+  }
+
 }
