@@ -46,7 +46,9 @@ void setup() {
 
 void loop() {
   
-  smileyAnimation();
+  //smileyAnimation();
+
+  fireAnim();
 
 }
 
@@ -106,6 +108,92 @@ void smileyAnimation() {
   if(frameRate.timesUp()) {
     currentFrame++;
     currentFrame %= size(frames);
+  }
+
+  for(int i = 1; i <= rows; i++) {
+    sendData(i, frames[currentFrame][i-1]);
+  }
+
+}
+
+void fireAnim() {
+  static Timer frameRate(200);
+  static int currentFrame = 0;
+  static bool isRising = true;
+  
+  uint8_t frames[6][rows] = {
+    {
+       B00000000
+      ,B00010010
+      ,B00110000
+      ,B01001000
+      ,B01000100
+      ,B10010100
+      ,B10110010
+      ,B10101011
+    }
+    ,{
+       B00000000
+      ,B00010000
+      ,B00011000
+      ,B00100100
+      ,B01000100
+      ,B01010010
+      ,B10011010
+      ,B10101011
+    }
+    ,{
+       B00000000
+      ,B00010000
+      ,B00101000
+      ,B00100100
+      ,B01000100
+      ,B01010010
+      ,B01001010
+      ,B10011001
+    }
+    ,{
+       B00000000
+      ,B00010000
+      ,B00011000
+      ,B00100100
+      ,B00100100
+      ,B01000010
+      ,B01001010
+      ,B10011001
+    }
+    ,{
+       B00000000
+      ,B00001000
+      ,B00011000
+      ,B00100100
+      ,B00100010
+      ,B01000010
+      ,B01001001
+      ,B10011001
+    }
+    ,{
+       B00100000
+      ,B00000100
+      ,B00001100
+      ,B00010010
+      ,B00100010
+      ,B00100001
+      ,B01001001
+      ,B10001101
+    }
+  };
+
+  if(frameRate.timesUp()) {
+    
+    if(isRising && currentFrame >= (size(frames)-1)) {
+      isRising = false;
+    } else if(!isRising && currentFrame <= 0) {
+      isRising = true;
+    }
+
+    if(isRising) { currentFrame++; }
+    else { currentFrame--; }
   }
 
   for(int i = 1; i <= rows; i++) {

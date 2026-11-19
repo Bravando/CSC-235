@@ -1,4 +1,4 @@
-// LED.cpp
+// Timer.cpp
 #include "Timer.h"
 
 Timer::Timer(unsigned long length) {
